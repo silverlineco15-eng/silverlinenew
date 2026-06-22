@@ -885,7 +885,6 @@ img.is-missing {
   }
 
   .site-nav {
-    position: relative;
     grid-template-columns: 1fr;
     gap: var(--space-sm);
   }

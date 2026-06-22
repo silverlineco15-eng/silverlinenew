@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 
 const navItems = [
   { label: 'Home', to: '/' },
@@ -48,10 +48,10 @@ const baseSiteItems = [
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <SiteChrome />
-    </>
+    </MotionConfig>
   );
 }
 
@@ -122,7 +122,7 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
 
   return null;
@@ -493,6 +493,8 @@ function Services() {
 }
 
 function Contact() {
+  const formspreeEndpoint =
+    import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/add-your-endpoint-url-here';
   const thanksUrl = useMemo(() => {
     if (typeof window === 'undefined') return '';
     return `${window.location.origin}${window.location.pathname}#/thanks`;
@@ -511,7 +513,7 @@ function Contact() {
         </div>
         <form
           className="contact-form"
-          action="https://formspree.io/f/add-your-endpoint-url-here"
+          action={formspreeEndpoint}
           method="POST"
         >
           <input type="hidden" name="_next" value={thanksUrl} />
